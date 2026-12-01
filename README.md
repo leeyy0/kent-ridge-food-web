@@ -6,6 +6,12 @@ An interactive drag-and-drop quiz that teaches participants about the food web a
 
 [kent-ridge-food-web.vercel.app](https://kent-ridge-food-web.vercel.app)
 
+## Werewolf game
+
+[Play Moonfall](https://kent-ridge-food-web.vercel.app/werewolf/): a 5–24 player, one-phone Werewolf game with private roles, simultaneous night actions, a discussion timer, secret ballots and saved games. Everyone plays; no moderator is required. See [the game guide](public/werewolf/README.md).
+
+Run its rules tests with `node --test tests/werewolf.test.mjs`.
+
 ## Local development
 
 ```bash
@@ -26,3 +32,4 @@ The project is configured for Vercel through `vercel.json`. Import the repositor
 ```bash
 pnpm dlx vercel deploy --prod
 ```
+
