@@ -9,7 +9,10 @@
     "preview": "vite preview",
     "bot": "node --env-file-if-exists=.env telegram/poll.mjs",
     "bot:setup": "node --env-file-if-exists=.env scripts/setup-telegram.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "pnpm dlx wrangler deploy",
+    "bot:cloudflare:dev": "pnpm dlx wrangler dev",
+    "bot:cloudflare:login": "pnpm dlx wrangler login"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
@@ -17,5 +20,18 @@
     "react": "latest",
     "react-dom": "latest"
   },
-  "devDependencies": {}
+  "devDependencies": {},
+  "cloudflare": {
+    "bindings": {
+      "TELEGRAM_BOT_TOKEN": {
+        "description": "The private token for @yys_werewolf_bot from [BotFather](https://t.me/BotFather)."
+      },
+      "TELEGRAM_WEBHOOK_SECRET": {
+        "description": "Choose a random password with 24–256 letters, numbers, underscores or hyphens. Keep it: enter the same password on the Worker's /setup page after deployment."
+      },
+      "BOT_STATE": {
+        "description": "Saves games and pending messages in a SQLite-backed Durable Object. No Redis account is required."
+      }
+    }
+  }
 }

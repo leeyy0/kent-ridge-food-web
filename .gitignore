@@ -10,3 +10,7 @@ dist/
 .env.*
 !.env.example
 .moonfall/
+
+.dev.vars
+.dev.vars.*
+.wrangler/

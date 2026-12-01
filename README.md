@@ -16,7 +16,9 @@ Run all checks with `pnpm test` (or `node --test tests/*.test.mjs` without insta
 
 ## Telegram bot
 
-The [Telegram bot](telegram/README.md) runs One Night in a group with private roles, actions and ballots on each player's own phone. It shares the website's rules engine. Use `pnpm bot` for local polling with SQLite, or configure the `/api/telegram` webhook and Redis for Vercel. Real BotFather credentials and private environment configuration are required before activation; deploying the code alone does not create a live bot.
+The [Telegram bot](telegram/README.md) runs One Night in a group with private roles, actions and ballots on each player's own phone. It shares the website's rules engine. Deploy it to Cloudflare Workers with SQLite-backed Durable Objects; no Redis is needed. The website can stay on Vercel. Local polling and the original Vercel/Redis backend are also supported.
+
+[Deploy the bot to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/leeyy0/kent-ridge-food-web/tree/cloudflare-telegram). Enter the two private secrets when prompted, then open the deployed Worker's `/setup` page to activate [@yys_werewolf_bot](https://t.me/yys_werewolf_bot). See [the Cloudflare setup guide](cloudflare/README.md) for details. Deploying the code alone does not activate the bot.
 
 ## Local development
 

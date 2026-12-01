@@ -1,4 +1,3 @@
-import { randomBytes } from 'node:crypto';
 import { ROLES, presetDeck, createGame, actionSpec, advanceDeal, beginNight, previewNightAction, submitConcurrentChoice, finishPrivateNight, beginVote, castConcurrentVote } from '../public/werewolf/one-night/engine.mjs';
 
 export function emptyState() { return { version: 1, rooms: {}, processed: [], outbox: [], sequence: 0, offset: 0 }; }
@@ -57,7 +56,7 @@ export function reduceUpdate(state, update, options = {}) {
   if (!/^[A-Za-z0-9_]{5,32}$/.test(username || '')) throw new Error('Configure TELEGRAM_BOT_USERNAME.');
   if (!Number.isSafeInteger(update.update_id)) throw new Error('Invalid Telegram update.');
   if (state.processed.includes(update.update_id)) return state;
-  const now = options.now ?? Date.now(), token = options.token ?? (() => randomBytes(4).toString('hex'));
+  const now = options.now ?? Date.now(), token = options.token ?? (() => Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, '0')).join(''));
   for (const [code, room] of Object.entries(state.rooms)) if (now - room.updatedAt > 48 * 3600000) delete state.rooms[code];
   const effect = (method, params, failure = null) => state.outbox.push({ id: ++state.sequence, method, params, failure, claim: null });
   const send = (chatId, text, markup, privateRoom = null, player = null) => effect('sendMessage', { chat_id: chatId, text, parse_mode: 'HTML', ...(markup ? { reply_markup: markup } : {}), ...(privateRoom ? { protect_content: true } : {}) }, privateRoom ? { chatId: privateRoom.groupId, name: player?.name || 'A player' } : null);
