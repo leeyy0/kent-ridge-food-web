@@ -3,11 +3,34 @@
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/werewolf/one-night", "destination": "/werewolf/one-night/index.html" },
-    { "source": "/werewolf/one-night/", "destination": "/werewolf/one-night/index.html" },
-    { "source": "/werewolf", "destination": "/werewolf/index.html" },
-    { "source": "/werewolf/", "destination": "/werewolf/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+    {
+      "source": "/api/:path*",
+      "destination": "/api/:path*"
+    },
+    {
+      "source": "/werewolf/one-night",
+      "destination": "/werewolf/one-night/index.html"
+    },
+    {
+      "source": "/werewolf/one-night/",
+      "destination": "/werewolf/one-night/index.html"
+    },
+    {
+      "source": "/werewolf",
+      "destination": "/werewolf/index.html"
+    },
+    {
+      "source": "/werewolf/",
+      "destination": "/werewolf/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/telegram.mjs": {
+      "maxDuration": 60
+    }
+  }
 }
-

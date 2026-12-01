@@ -10,9 +10,13 @@ An interactive drag-and-drop quiz that teaches participants about the food web a
 
 [Play Moonfall](https://kent-ridge-food-web.vercel.app/werewolf/): a 5–24 player, one-phone Werewolf game with private roles, simultaneous night actions, a discussion timer, secret ballots and saved games. Everyone plays; no moderator is required. See [the game guide](public/werewolf/README.md).
 
-[Play Ultimate One Night](https://kent-ridge-food-web.vercel.app/werewolf/one-night/): the 3–10 player variant with three centre cards, 11 supported roles, secret swaps, ordered night reports and one final vote. See [the One Night guide](public/werewolf/one-night/README.md).
+[Play Ultimate One Night](https://kent-ridge-food-web.vercel.app/werewolf/one-night/): the 3–10 player variant with three centre cards, 11 supported roles, secret swaps, immediate action results and one final vote. Starting roles and night actions now share one pass. The Insomniac deck adds a final private check. See [the One Night guide](public/werewolf/one-night/README.md).
 
-Run the game checks with `node --test tests/werewolf.test.mjs tests/one-night.test.mjs tests/one-night-ui.test.mjs`.
+Run all checks with `pnpm test` (or `node --test tests/*.test.mjs` without installing frontend dependencies).
+
+## Telegram bot
+
+The [Telegram bot](telegram/README.md) runs One Night in a group with private roles, actions and ballots on each player's own phone. It shares the website's rules engine. Use `pnpm bot` for local polling with SQLite, or configure the `/api/telegram` webhook and Redis for Vercel. Real BotFather credentials and private environment configuration are required before activation; deploying the code alone does not create a live bot.
 
 ## Local development
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { actionSpec, createGame } from '../public/werewolf/one-night/engine.mjs';
+import { actionSpec, createGame, createQuickGame } from '../public/werewolf/one-night/engine.mjs';
 
 // Exercise the real application event handlers and rendering without external
 // browser dependencies. Layout still needs a browser, which this does not mock.
@@ -28,26 +28,20 @@ test('UI plays a complete game, hides private screens, and resumes without leaki
   };
   try {
     await import('../public/werewolf/one-night/app.mjs?ui-test');
-    assert.match(app.innerHTML, /ULTIMATE ONE NIGHT/); assert.match(app.innerHTML, /Deal 8 cards/);
+    assert.match(app.innerHTML, /One Night<br><em>Werewolf/); assert.match(app.innerHTML, /Deal 8 cards/);
     click({ action: 'start' });
-    assert.equal(state().phase, 'deal'); assert.doesNotMatch(app.innerHTML, /role-reveal/);
-    click({ action: 'reveal' }); assert.match(app.innerHTML, /role-reveal/);
+    assert.equal(state().phase, 'quick'); assert.doesNotMatch(app.innerHTML, /quick-card/);
+    click({ action: 'reveal' }); assert.match(app.innerHTML, /quick-card/);
     document.hidden = true; documentHandlers.get('visibilitychange')();
-    assert.doesNotMatch(app.innerHTML, /role-reveal/); document.hidden = false;
-    while (state().phase === 'deal') { click({ action: 'reveal' }); click({ action: 'deal-next' }); assert.doesNotMatch(app.innerHTML, /role-reveal/); }
-    click({ action: 'night-start' });
-    while (state().phase === 'night') {
+    assert.doesNotMatch(app.innerHTML, /quick-card/); document.hidden = false;
+    while (state().phase === 'quick') {
       const spec = actionSpec(state()); click({ action: 'reveal' });
-      if (spec.type === 'none') click({ action: 'night-rest' });
-      else if (spec.optional) click({ action: 'night-skip' });
-      else { click({ pick: '0' }); click({ action: 'night-confirm' }); }
-    }
-    assert.equal(state().phase, 'reports_intro'); click({ action: 'reports-start' });
-    while (state().phase === 'reports') {
-      assert.doesNotMatch(app.innerHTML, /report-list/); click({ action: 'reveal' }); assert.match(app.innerHTML, /report-list/);
-      const p = state().players[state().turn];
-      if (p.originalRole !== 'insomniac') assert.doesNotMatch(app.innerHTML, /YOUR CARD AFTER ALL SWAPS/);
-      click({ action: 'report-next' });
+      if (spec.type !== 'none') {
+        if (spec.optional) click({ action: 'quick-skip' });
+        else { click({ pick: '0' }); click({ action: 'quick-action' }); }
+      }
+      click({ action: 'quick-next' });
+      assert.doesNotMatch(app.innerHTML, /quick-card/);
     }
     assert.equal(state().phase, 'day'); assert.match(app.innerHTML, /Start final vote/);
     assert.doesNotMatch(app.innerHTML, /role-reveal|report-list|result-table/);
@@ -60,7 +54,7 @@ test('UI plays a complete game, hides private screens, and resumes without leaki
     }
     assert.equal(state().phase, 'over'); assert.match(app.innerHTML, /result-table/);
     assert.deepEqual(state().outcome.deaths, []); assert.match(app.innerHTML, /Night actions in order/);
-    click({ action: 'rematch' }); assert.equal(state().phase, 'deal'); assert.doesNotMatch(app.innerHTML, /result-table|role-reveal/);
+    click({ action: 'rematch' }); assert.equal(state().phase, 'quick'); assert.doesNotMatch(app.innerHTML, /result-table|role-reveal/);
     await import('../public/werewolf/one-night/app.mjs?resume-test');
     assert.match(app.innerHTML, /Resume One Night/); assert.doesNotMatch(app.innerHTML, /role-reveal/);
     click({ action: 'resume' }); assert.doesNotMatch(app.innerHTML, /role-reveal/);
@@ -90,5 +84,30 @@ test('UI plays a complete game, hides private screens, and resumes without leaki
     assert.match(app.innerHTML, /CENTRE I · WHEN YOU LOOKED/);
     windowHandlers.get('pagehide')(); assert.doesNotMatch(app.innerHTML, /report-list/);
     windowHandlers.get('pageshow')(); assert.doesNotMatch(app.innerHTML, /report-list/);
+
+    // New games combine role + action + result in one private turn.
+    data.set('moonfall.one-night.game.v1', JSON.stringify(createQuickGame(['A', 'B', 'C', 'D', 'E'], roles, {}, () => .999999)));
+    await import('../public/werewolf/one-night/app.mjs?quick-widgets');
+    click({ action: 'resume' }); click({ action: 'reveal' });
+    click({ seer: 'centre' }); click({ pick: '0' }); click({ pick: '1' }); click({ action: 'quick-action' });
+    assert.match(app.innerHTML, /CENTRE I · WHEN YOU LOOKED/);
+    assert.equal(state().phase, 'quick'); assert.equal(state().turn, 0);
+    assert.equal(state().reports[0][0].cards[0].role, 'wolf');
+    click({ action: 'quick-next' });
+    click({ action: 'reveal' }); click({ pick: '0' }); click({ action: 'quick-action' });
+    assert.match(app.innerHTML, /YOU ROBBED A/); assert.match(app.innerHTML, /Seer/);
+    click({ action: 'quick-next' });
+    click({ action: 'reveal' }); click({ pick: '0' }); click({ pick: '1' }); click({ action: 'quick-action' }); click({ action: 'quick-next' });
+    click({ action: 'reveal' }); click({ pick: '0' }); click({ action: 'quick-action' });
+    assert.doesNotMatch(app.innerHTML, /YOUR CARD AFTER ALL SWAPS/); click({ action: 'quick-next' });
+    click({ action: 'reveal' }); assert.match(app.innerHTML, /after everyone has taken their turn/); click({ action: 'quick-next' });
+    assert.equal(state().phase, 'checks');
+    while (state().phase === 'checks') {
+      const who = state().players[state().turn]; click({ action: 'reveal' });
+      if (who.originalRole === 'insomniac') assert.match(app.innerHTML, /YOUR CARD AFTER ALL SWAPS/);
+      else assert.doesNotMatch(app.innerHTML, /YOUR CARD AFTER ALL SWAPS/);
+      click({ action: 'check-next' });
+    }
+    assert.equal(state().phase, 'day');
   } finally { globalThis.setInterval = originalInterval; }
 });

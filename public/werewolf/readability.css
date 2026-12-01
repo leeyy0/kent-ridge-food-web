@@ -1,0 +1,38 @@
+/* Supporting text is readable at arm's length on a shared phone. */
+body .intro-copy,
+body .play-card > .muted,
+body .role-description { font-size: 1.125rem; line-height: 1.6; }
+body .muted.small,
+body .in-person,
+body .deck-hint,
+body .report-item > small,
+body .report-reminder,
+body .rules-list,
+body dialog .small,
+body .rules-roles span { font-size: 1rem; line-height: 1.6; }
+body .panel-heading + .muted { font-size: 1rem; }
+body .turn-progress > .eyebrow,
+body .turn-progress > .small,
+body .selection-hint { font-size: .85rem; }
+body .target > span:nth-child(2),
+body .roster-player b { font-size: .95rem; }
+body .target small,
+body .roster-player small { font-size: .82rem; }
+body .report-item > .eyebrow { font-size: .78rem; letter-spacing: .08em; }
+body .callout { font-size: 1rem; line-height: 1.6; }
+body .settings summary > .muted { font-size: .85rem; }
+.quick-role-heading { display: flex; align-items: center; gap: 14px; margin-top: 15px; }
+.quick-role-heading > .icon { width: 34px; height: 34px; color: var(--accent); }
+body .quick-role-heading h1 { font-size: clamp(2rem, 6vw, 3rem); }
+.quick-card .turn-progress { margin-bottom: 22px; }
+.quick-card > .button { margin-top: 22px; }
+.quick-card .report-list:empty { display: none; }
+main { padding-bottom: 40px; }
+@media (max-width: 740px) {
+  body .intro-copy, body .play-card > .muted, body .role-description { font-size: 1.1rem; }
+  body .game-topline { flex-wrap: wrap; }
+  body .game-topline > .small { font-size: .8rem; }
+  body .game-topline > .text-button { font-size: .8rem; }
+  body .intro h1 { max-width: 100%; }
+  body .landscape { opacity: .45; }
+}

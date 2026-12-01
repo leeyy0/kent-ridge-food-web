@@ -5,3 +5,8 @@ dist/
 *.Zone.Identifier
 *:Zone.Identifier
 .DS_Store
+
+.env
+.env.*
+!.env.example
+.moonfall/
