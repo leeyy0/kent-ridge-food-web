@@ -1,15 +1,15 @@
 export const ROLES = {
-  wolf: { name: 'Werewolf', team: 'Pack', icon: 'wolf', max: 2, description: 'Learn who the other starting Werewolves are. If you are the only one, you may look at one centre card. No one is attacked tonight.' },
-  minion: { name: 'Minion', team: 'Pack', icon: 'mask', max: 1, description: 'Learn who started as a Werewolf. They do not learn who you are. Help the pack avoid losing a Werewolf in the vote.' },
-  mason: { name: 'Mason', team: 'Village', icon: 'people', max: 2, description: 'Learn who the other starting Mason is. Both Mason cards must be in the deck; the other one might be in the centre.' },
-  seer: { name: 'Seer', team: 'Village', icon: 'eye', max: 1, description: 'Look at one other player’s card, or two centre cards, before the Robber, Troublemaker and Drunk act.' },
-  robber: { name: 'Robber', team: 'Village', icon: 'swap', max: 1, description: 'You may swap your card with another player and look at the card you took. You join that card’s team, but do not use its night ability.' },
-  troublemaker: { name: 'Troublemaker', team: 'Village', icon: 'shuffle', max: 1, description: 'You may swap the cards of two other players without looking. You cannot include yourself in the swap.' },
-  drunk: { name: 'Drunk', team: 'Village', icon: 'cup', max: 1, description: 'You must exchange your card with one centre card without looking at it. Your new card determines your team.' },
-  insomniac: { name: 'Insomniac', team: 'Village', icon: 'moon', max: 1, description: 'After all swaps, look at your own card. You learn exactly which role and team you finish the night with.' },
-  hunter: { name: 'Hunter', team: 'Village', icon: 'target', max: 1, description: 'No night action. If the player holding the Hunter card dies in the final vote, the person they voted for dies too.' },
-  tanner: { name: 'Tanner', team: 'Tanner', icon: 'leaf', max: 1, description: 'You are on your own team. You win if you die. If you die, the pack loses; the village can still win if a Werewolf also dies.' },
-  villager: { name: 'Villager', team: 'Village', icon: 'home', max: 3, description: 'No night action. Follow the clues, track the swaps and find a Werewolf. Your final card, not your starting card, determines your team.' },
+  wolf: { name: 'Werewolf', team: 'Pack', icon: 'wolf', max: 2, description: 'Your report identifies the other starting Werewolves. If you are alone, you may view one centre card. No one is attacked at night.' },
+  minion: { name: 'Minion', team: 'Pack', icon: 'mask', max: 1, description: 'Your report lists the starting Werewolves. They do not learn who you are. You win with the pack, even if you die. With no final Werewolves, another player must die. A dead Tanner prevents a pack win.' },
+  mason: { name: 'Mason', team: 'Village', icon: 'people', max: 2, description: 'Your report identifies the other starting Mason, if a player has that card. Otherwise, it is in the centre. Both Mason cards must be in the deck.' },
+  seer: { name: 'Seer', team: 'Village', icon: 'eye', max: 1, description: 'View one other player’s card or two centre cards before any swaps.' },
+  robber: { name: 'Robber', team: 'Village', icon: 'swap', max: 1, description: 'You may swap your card with another player, then view the card you took. Your new card sets your team. You do not use its night ability.' },
+  troublemaker: { name: 'Troublemaker', team: 'Village', icon: 'shuffle', max: 1, description: 'You may swap two other players’ cards without viewing them. Choose two different players; you cannot include yourself.' },
+  drunk: { name: 'Drunk', team: 'Village', icon: 'cup', max: 1, description: 'Swap your current card with one centre card. This action is required. You do not see your new card, but it sets your team.' },
+  insomniac: { name: 'Insomniac', team: 'Village', icon: 'moon', max: 1, description: 'Your report shows your own card after all swaps. That card sets your final role and team.' },
+  hunter: { name: 'Hunter', team: 'Village', icon: 'target', max: 1, description: 'No night action. If your final card is the Hunter and you die in the vote, the player you voted for also dies.' },
+  tanner: { name: 'Tanner', team: 'Tanner', icon: 'leaf', max: 1, description: 'You win if your final card is the Tanner and you die. A dead Tanner makes the pack lose. The village can also win if a Werewolf dies.' },
+  villager: { name: 'Villager', team: 'Village', icon: 'home', max: 3, description: 'No night action. Use the discussion to work out where the Werewolf cards ended up. Your final card sets your team.' },
 };
 export const NIGHT_ORDER = ['wolf', 'minion', 'mason', 'seer', 'robber', 'troublemaker', 'drunk', 'insomniac'];
 const PHASES = ['deal', 'night_intro', 'night', 'reports_intro', 'reports', 'day', 'vote', 'over'];

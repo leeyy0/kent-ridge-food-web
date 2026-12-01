@@ -1,9 +1,9 @@
 export const VERSION = 1;
 export const ROLES = {
-  wolf: { name: 'Werewolf', team: 'The pack', icon: 'wolf', description: 'Blend into the village by day. Choose someone to hunt each night. You win when the pack equals or outnumbers everyone else.' },
-  seer: { name: 'Seer', team: 'The village', icon: 'eye', description: 'Each night, discover whether one other player is a werewolf. Use what you learn to guide the village, without making yourself a target.' },
-  doctor: { name: 'Doctor', team: 'The village', icon: 'leaf', description: 'Protect one player each night, including yourself. You cannot protect the same person two nights in a row.' },
-  villager: { name: 'Villager', team: 'The village', icon: 'home', description: 'You have no night power. Listen, question, and vote. Find every werewolf before the pack takes over.' },
+  wolf: { name: 'Werewolf', team: 'The pack', icon: 'wolf', description: 'Choose a player outside your pack to attack each night. The pack wins when living Werewolves equal or outnumber the other living players.' },
+  seer: { name: 'Seer', team: 'The village', icon: 'eye', description: 'Each night, check whether one other living player is a Werewolf. Use this information during the discussion.' },
+  doctor: { name: 'Doctor', team: 'The village', icon: 'leaf', description: 'Protect one living player each night. You may protect yourself, but cannot protect the same person two nights in a row.' },
+  villager: { name: 'Villager', team: 'The village', icon: 'home', description: 'No night action. Discuss your suspicions and vote to eliminate Werewolves. The village wins when every Werewolf is eliminated.' },
 };
 export function recommendedWolves(count) { return Math.max(1, Math.round(count / 4)); }
 export function createGame(names, settings, random = secureRandom) {

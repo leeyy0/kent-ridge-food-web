@@ -28,7 +28,7 @@ test('UI plays a complete game, hides private screens, and resumes without leaki
   };
   try {
     await import('../public/werewolf/one-night/app.mjs?ui-test');
-    assert.match(app.innerHTML, /ULTIMATE ONE NIGHT/); assert.match(app.innerHTML, /Deal 8 secret cards/);
+    assert.match(app.innerHTML, /ULTIMATE ONE NIGHT/); assert.match(app.innerHTML, /Deal 8 cards/);
     click({ action: 'start' });
     assert.equal(state().phase, 'deal'); assert.doesNotMatch(app.innerHTML, /role-reveal/);
     click({ action: 'reveal' }); assert.match(app.innerHTML, /role-reveal/);
@@ -49,7 +49,7 @@ test('UI plays a complete game, hides private screens, and resumes without leaki
       if (p.originalRole !== 'insomniac') assert.doesNotMatch(app.innerHTML, /YOUR CARD AFTER ALL SWAPS/);
       click({ action: 'report-next' });
     }
-    assert.equal(state().phase, 'day'); assert.match(app.innerHTML, /Commit to the final vote/);
+    assert.equal(state().phase, 'day'); assert.match(app.innerHTML, /Start final vote/);
     assert.doesNotMatch(app.innerHTML, /role-reveal|report-list|result-table/);
     click({ action: 'timer-toggle' }); assert.ok(state().clock.remaining !== null);
     click({ action: 'timer-toggle' }); assert.equal(state().clock.remaining, null);
@@ -59,7 +59,7 @@ test('UI plays a complete game, hides private screens, and resumes without leaki
       click({ action: 'reveal' }); click({ pick: String(target) }); click({ action: 'vote-confirm' });
     }
     assert.equal(state().phase, 'over'); assert.match(app.innerHTML, /result-table/);
-    assert.deepEqual(state().outcome.deaths, []); assert.match(app.innerHTML, /Night actions, in order/);
+    assert.deepEqual(state().outcome.deaths, []); assert.match(app.innerHTML, /Night actions in order/);
     click({ action: 'rematch' }); assert.equal(state().phase, 'deal'); assert.doesNotMatch(app.innerHTML, /result-table|role-reveal/);
     await import('../public/werewolf/one-night/app.mjs?resume-test');
     assert.match(app.innerHTML, /Resume One Night/); assert.doesNotMatch(app.innerHTML, /role-reveal/);
@@ -76,7 +76,7 @@ test('UI plays a complete game, hides private screens, and resumes without leaki
     while (state().phase === 'deal') { click({ action: 'reveal' }); click({ action: 'deal-next' }); }
     click({ action: 'night-start' }); click({ action: 'reveal' });
     click({ pick: '1' }); click({ seer: 'centre' });
-    assert.match(app.innerHTML, /Choose 2 different cards/);
+    assert.match(app.innerHTML, /Choose 2 centre cards/);
     click({ pick: '0' }); click({ pick: '1' }); click({ action: 'night-confirm' });
     assert.deepEqual(state().choices[0], { kind: 'centre', targets: [0, 1] });
     click({ action: 'reveal' }); click({ pick: '0' }); click({ action: 'night-confirm' });
